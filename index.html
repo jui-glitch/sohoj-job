@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>সহজ জব (Sohoj Job)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>সহজ জব (Sohoj Job)</h1>
+      <p>ক্লাস ৮ পাস থেকে সবার জন্য সহজ চাকরির খোঁজ</p>
+    </header>
+
+    <!-- সিভি আপলোড সেকশন -->
+    <section class="card">
+      <h2>১. আপনার সিভি (CV) জমা দিন</h2>
+      <input type="text" id="userName" placeholder="আপনার নাম লিখুন">
+      <select id="education">
+        <option value="">শিক্ষাগত যোগ্যতা নির্বাচন করুন</option>
+        <option value="Class 8">ক্লাস ৮ পাস</option>
+        <option value="SSC">এসএসসি (SSC)</option>
+        <option value="HSC">এইচএসসি (HSC)</option>
+        <option value="Honours">অনার্স / অন্যান্য</option>
+      </select>
+      <label for="cvPhoto" class="file-label">সিভির ছবি তুলুন বা আপলোড করুন:</label>
+      <input type="file" id="cvPhoto" accept="image/*">
+      <button onclick="saveCV()">সিভি জমা রাখুন</button>
+      <p id="statusMsg"></p>
+    </section>
+
+    <!-- অফিসের চাকরির বিজ্ঞপ্তি দেওয়ার ফর্ম -->
+    <section class="card">
+      <h2>অফিস/প্রতিষ্ঠান: নতুন চাকরি পোস্ট করুন</h2>
+      <input type="text" id="jobTitle" placeholder="পদের নাম (যেমন: অফিস সহায়ক / বিক্রয়কর্মী)">
+      <input type="text" id="jobEdu" placeholder="প্রয়োজনীয় যোগ্যতা (যেমন: ক্লাস ৮ পাস)">
+      <input type="text" id="jobSalary" placeholder="বেতন (যেমন: ১০,০০০ - ১২,০০০ টাকা)">
+      <input type="email" id="jobEmail" placeholder="অফিসের ইমেইল ঠিকানা (যেমন: hr@office.com)">
+      <button class="post-btn" onclick="addJobPost()">চাকরি পোস্ট করুন</button>
+      <p id="postStatus"></p>
+    </section>
+
+    <!-- চাকরির বিজ্ঞপ্তি সেকশন -->
+    <section class="card">
+      <h2>২. নতুন চাকরির খবর</h2>
+      <div id="jobList">
+        <div class="job-item">
+          <h3>ডেলিভারি ম্যান / অফিস সহায়ক</h3>
+          <p><b>যোগ্যতা:</b> ক্লাস ৮ পাস হলেই হবে</p>
+          <p><b>বেতন:</b> ১০,০০০ - ১২,০০০ টাকা</p>
+          <button class="apply-btn" onclick="applyJob('hr.office1@example.com', 'অফিস সহায়ক')">ইমেইলে আবেদন করুন</button>
+        </div>
+
+        <div class="job-item">
+          <h3>শপ অ্যাসিস্ট্যান্ট (পার্ট-টাইম)</h3>
+          <p><b>যোগ্যতা:</b> এসএসসি / স্টুডেন্ট</p>
+          <p><b>বেতন:</b> ৬,০০০ - ৮,০০০ টাকা</p>
+          <button class="apply-btn" onclick="applyJob('shop.job@example.com', 'শপ অ্যাসিস্ট্যান্ট')">ইমেইলে আবেদন করুন</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
