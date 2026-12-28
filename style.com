@@ -1,92 +1,78 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f4f8;
-  margin: 0;
-  padding: 15px;
-  color: #333;
+let savedUserName = "";
+let savedEducation = "";
+
+function saveCV() {
+  const name = document.getElementById('userName').value.trim();
+  const edu = document.getElementById('education').value;
+  const file = document.getElementById('cvPhoto').files[0];
+
+  if (!name || !edu || !file) {
+    alert("দয়া করে নাম, যোগ্যতা এবং সিভির ছবি দিন!");
+    return;
+  }
+
+  savedUserName = name;
+  savedEducation = edu;
+  document.getElementById('statusMsg').innerText = "অভিনন্দন " + name + "! আপনার সিভি সফলভাবে জমা হয়েছে।";
 }
 
-.container {
-  max-width: 500px;
-  margin: auto;
+function addJobPost() {
+  const title = document.getElementById('jobTitle').value.trim();
+  const edu = document.getElementById('jobEdu').value.trim();
+  const salary = document.getElementById('jobSalary').value.trim();
+  const email = document.getElementById('jobEmail').value.trim();
+
+  if (!title || !edu || !salary || !email) {
+    alert("দয়া করে পদের নাম, যোগ্যতা, বেতন এবং অফিসের ইমেইল দিন!");
+    return;
+  }
+
+  const jobList = document.getElementById('jobList');
+  const newJobDiv = document.createElement('div');
+  newJobDiv.className = 'job-item';
+
+  const h3 = document.createElement('h3');
+  h3.innerText = title;
+
+  const pEdu = document.createElement('p');
+  pEdu.innerHTML = '<b>যোগ্যতা:</b> ';
+  pEdu.append(edu);
+
+  const pSalary = document.createElement('p');
+  pSalary.innerHTML = '<b>বেতন:</b> ';
+  pSalary.append(salary);
+
+  const btn = document.createElement('button');
+  btn.className = 'apply-btn';
+  btn.innerText = 'ইমেইলে আবেদন করুন';
+  btn.addEventListener('click', function () {
+    applyJob(email, title);
+  });
+
+  newJobDiv.appendChild(h3);
+  newJobDiv.appendChild(pEdu);
+  newJobDiv.appendChild(pSalary);
+  newJobDiv.appendChild(btn);
+
+  jobList.prepend(newJobDiv);
+
+  document.getElementById('jobTitle').value = "";
+  document.getElementById('jobEdu').value = "";
+  document.getElementById('jobSalary').value = "";
+  document.getElementById('jobEmail').value = "";
+  document.getElementById('postStatus').innerText = "নতুন চাকরির বিজ্ঞপ্তি যুক্ত হয়েছে!";
 }
 
-header {
-  text-align: center;
-  background-color: #007bff;
-  color: white;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-}
+function applyJob(officeEmail, jobTitle) {
+  if (!savedUserName) {
+    alert("আবেদন করার আগে উপরে আপনার সিভি জমা দিন!");
+    return;
+  }
 
-.card {
-  background: white;
-  padding: 15px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
+  const subject = encodeURIComponent(jobTitle + " পদের জন্য আবেদন");
+  const body = encodeURIComponent(
+    "স্যার/ম্যাডাম,\n\nআমি " + savedUserName + "। আমার শিক্ষাগত যোগ্যতা: " + savedEducation + "।\nআমি আপনার " + jobTitle + " পদে আবেদন করতে আগ্রহী। (আমার সিভির ছবি সংযুক্ত করে দিচ্ছি।)\n\nধন্যবাদ।"
+  );
 
-input,
-select,
-button {
-  width: 100%;
-  padding: 10px;
-  margin-top: 8px;
-  margin-bottom: 8px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  box-sizing: border-box;
-}
-
-.file-label {
-  font-size: 14px;
-  font-weight: bold;
-  display: block;
-  margin-top: 10px;
-}
-
-button {
-  background-color: #28a745;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #218838;
-}
-
-.post-btn {
-  background-color: #0056b3;
-}
-
-.post-btn:hover {
-  background-color: #004085;
-}
-
-.job-item {
-  border-left: 4px solid #007bff;
-  padding: 10px;
-  background: #f9f9f9;
-  margin-bottom: 10px;
-  border-radius: 5px;
-}
-
-.apply-btn {
-  background-color: #ff6600;
-}
-
-.apply-btn:hover {
-  background-color: #e65c00;
-}
-
-#statusMsg,
-#postStatus {
-  color: green;
-  font-weight: bold;
-  text-align: center;
+  window.location.href = `mailto:${officeEmail}?subject=${subject}&body=${body}`;
 }
